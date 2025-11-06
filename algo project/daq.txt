@@ -1,0 +1,70 @@
+
+#include <iostream>
+#include<climits>
+#include <unordered_map>
+using namespace std;
+unordered_map<int, int> memo;
+int min_val(int* weight, int* value, int item, int total);
+
+
+/*
+    int n = 3;
+    int W = 14;
+    vector<int> weights = { 3,1,5 };
+    vector<int> values = { 5,4,6 };
+
+
+*/
+int n;
+
+int main()
+{
+    int total;
+    cin >> total;
+
+    cin >> n;
+
+    int* weight = new int[n];
+    int* value = new int[n];
+    for (int i = 0; i < n; i++) {
+        cin >> weight[i];
+        cin >> value[i];
+
+    }
+
+    int res = min_val(weight, value, n, total);
+
+    cout << res;
+
+}
+int min_val(int* weight, int* value, int item, int total) {
+    if (total == 0)return 0;
+
+    if (total < 0) {
+        return INT_MAX;
+    }
+
+    if (memo.find(total) != memo.end()) {
+        return memo[total];
+    }
+
+    int min_res = INT_MAX;
+    for (int i = 0; i < n; i++) {
+
+        //int y = min_val(weight, value, item, total - value[i]);
+
+        int takeIt = min_val(weight, value, item, total - weight[i]);
+
+
+        if (takeIt != INT_MAX) {
+            min_res = min(min_res, takeIt + value[i]);
+        }
+
+
+    }
+    memo[total] = min_res;
+
+    return min_res;
+
+}
+
